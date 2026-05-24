@@ -40,5 +40,33 @@ uv sync
 ```
 ---
 
-Result
+## Overview
+
+The application [main.py](./main.py) uses the [`requests`](https://pypi.org/project/requests/) library to call the public GitHub REST API endpoint:
+
+```
+GET https://api.github.com/users/{username}/repos
+```
+
+It parses the JSON response and prints each repository's **name** and **URL** to the console.
+
+### Configuration
+
+The target GitHub user is set via the `username` variable in [main.py:3](./main.py#L3):
+
+```python
+username = "explicit-logic"
+```
+
+Change this value to list repositories for any other GitHub account.
+
+### Run the Application
+
+```sh
+uv run main.py
+```
+
+---
+
+## Result
 ![](./images/result.png)
